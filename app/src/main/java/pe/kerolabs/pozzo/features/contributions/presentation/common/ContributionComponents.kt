@@ -83,6 +83,7 @@ fun inconsistencyLabel(field: String): String = when (field) {
     "EDITED_PAYEE" -> "Destinatario corregido a mano"
     "EDITED_DATE" -> "Fecha corregida a mano"
     "EDITED_OPERATION" -> "Operación corregida a mano"
+    "TYPED_BY_HAND" -> "Datos ingresados a mano"
     else -> field
 }
 
