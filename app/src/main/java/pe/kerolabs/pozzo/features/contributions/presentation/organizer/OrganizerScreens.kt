@@ -271,6 +271,15 @@ fun ReviewDetailScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 CheckRow(title = inconsistencyLabel(edit.field), detail = "Pozzo leyó ${edit.expected} · escribió ${edit.found}", ok = false)
             }
+            // Data the member wrote without Pozzo reading the receipt.
+            if (contribution.inconsistencies.any { it.field == "TYPED_BY_HAND" }) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                CheckRow(
+                    title = inconsistencyLabel("TYPED_BY_HAND"),
+                    detail = "Pozzo no leyó el comprobante: compara estos datos con su imagen",
+                    ok = false,
+                )
+            }
         }
         if (contribution.hasReceiptImage) {
             PozzoOutlinedButton(text = "Ver comprobante", onClick = { seeingImage = true }, icon = Icons.Outlined.Image)

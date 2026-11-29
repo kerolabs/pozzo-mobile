@@ -352,9 +352,14 @@ private fun androidx.compose.foundation.layout.ColumnScope.ReviewStep(state: Reg
             )
             PozzoTextButton(text = "Corregir datos", onClick = viewModel::correct)
         } else {
-            if (state.correcting) {
+            // Data the member corrects or writes without Pozzo reading the receipt waits for the organizer (US24).
+            if (state.correcting || state.readByApp == null) {
                 Text(
-                    "Estás corrigiendo lo que leímos del comprobante. La cabeza de junta revisará tu aporte antes de validarlo.",
+                    if (state.correcting) {
+                        "Estás corrigiendo lo que leímos del comprobante. La cabeza de junta revisará tu aporte antes de validarlo."
+                    } else {
+                        "Escribes los datos del comprobante a mano. La cabeza de junta revisará tu aporte antes de validarlo."
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = status.onWarningContainer,
                     modifier = Modifier.fillMaxWidth().background(status.warningContainer, MaterialTheme.shapes.large).padding(16.dp),
@@ -463,6 +468,13 @@ private fun androidx.compose.foundation.layout.ColumnScope.ResultStep(
         } else {
             SummaryCard(
                 rows = contribution.inconsistencies.flatMap { item ->
+                    // Data typed by hand has nothing to compare: the organizer checks it against the receipt.
+                    if (item.field == "TYPED_BY_HAND") {
+                        return@flatMap listOf(
+                            "Resultado" to inconsistencyLabel(item.field),
+                            "Revisión" to "La cabeza de junta compara los datos que escribiste con el comprobante",
+                        )
+                    }
                     listOf(
                         "Resultado" to inconsistencyLabel(item.field),
                         // A field corrected by hand compares what Pozzo read with what the member wrote.

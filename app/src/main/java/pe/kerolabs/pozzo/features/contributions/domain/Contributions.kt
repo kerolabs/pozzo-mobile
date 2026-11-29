@@ -116,7 +116,8 @@ enum class ContributionStatus { VALIDATED, INCONSISTENT, APPROVED, REJECTED }
 
 /**
  * A field of the receipt that did not match (AMOUNT, PAYEE or DATE), or one the member changed after the application
- * read it (EDITED_AMOUNT, EDITED_PAYEE, EDITED_DATE or EDITED_OPERATION, with the read value as expected).
+ * read it (EDITED_AMOUNT, EDITED_PAYEE, EDITED_DATE or EDITED_OPERATION, with the read value as expected), or
+ * TYPED_BY_HAND when the member wrote the data without the application reading the receipt.
  */
 data class Inconsistency(val field: String, val expected: String, val found: String)
 
