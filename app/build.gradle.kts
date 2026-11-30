@@ -24,8 +24,10 @@ android {
         applicationId = "pe.kerolabs.pozzo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.3.2"
+        // The release workflow passes the version of the tag (-Ppozzo.versionCode, -Ppozzo.versionName);
+        // local builds keep these values.
+        versionCode = (findProperty("pozzo.versionCode") as String?)?.toInt() ?: 2
+        versionName = findProperty("pozzo.versionName") as String? ?: "0.3.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
